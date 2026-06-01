@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AttestationBundle",
+  "type": "object",
+  "required": ["payload", "signature"],
+  "properties": {
+    "payload": {
+      "type": "object",
+      "required": [
+        "version",
+        "attestation_id",
+        "bounty_id",
+        "bounty_spec_hash",
+        "bounty_global_id",
+        "issue_ref",
+        "verification_result_hash",
+        "artifact_hashes",
+        "patch",
+        "created_at"
+      ],
+      "properties": {
+        "version": { "type": "string" },
+        "attestation_id": { "type": "string" },
+        "quest_id": { "type": ["string", "null"] },
+        "bounty_id": { "type": "string" },
+        "bounty_spec_hash": { "type": "string" },
+        "bounty_global_id": { "type": "string" },
+        "issue_ref": { "type": "string" },
+        "verification_result_hash": { "type": "string" },
+        "artifact_hashes": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "patch": {
+          "type": "object",
+          "required": ["base_ref", "base_sha", "head_sha", "fingerprint"],
+          "properties": {
+            "base_ref": { "type": "string" },
+            "base_sha": { "type": "string" },
+            "head_sha": { "type": "string" },
+            "fingerprint": { "type": "string" }
+          }
+        },
+        "created_at": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "required": ["algorithm", "public_key", "signature"],
+      "properties": {
+        "algorithm": { "const": "ed25519" },
+        "public_key": { "type": "string" },
+        "signature": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,38 @@
+version: "0.1"
+bounty:
+  id: "342"
+  issue_ref: "github:org/repo#342"
+  title: "Fix memory leak in parser"
+  description: "A memory leak exists when parsing nested tags in the parser module."
+  amount: "100.00"
+  currency: "USD"
+  difficulty: "medium"
+  expected_effort_hours: 5.0
+  tags:
+    - "rust"
+    - "bug"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: false
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "cd examples/rust-memory-leak && cargo test --offline --lib"
+      timeout_seconds: 60
+  diff_limit:
+    max_files: 5
+    max_lines_added: 150
+    max_lines_removed: 50
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "4g"
+payout:
+  trigger: "merge"

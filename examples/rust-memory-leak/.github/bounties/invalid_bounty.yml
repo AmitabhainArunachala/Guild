@@ -1,0 +1,31 @@
+version: "0.1"
+bounty:
+  id: "342"
+  issue_ref: "github:org/repo#342"
+  title: "Fix memory leak in parser"
+  amount: "-50.00"
+  currency: "USD"
+  difficulty: "medium"
+  tags:
+    - "rust"
+claim_policy:
+  max_total_attempts: 1
+  max_concurrent_claims: 2
+  cooling_period_hours: 12
+  dispute_window_hours: 24
+agent_policy:
+  allow_autonomous: false
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "cargo test"
+      timeout_seconds: 60
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "4g"
+payout:
+  trigger: "merge"

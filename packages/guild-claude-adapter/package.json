@@ -1,0 +1,16 @@
+{
+  "name": "guild-claude-adapter",
+  "version": "0.1.0",
+  "description": "Claude Adapter logic for AI Adventurer Guild execution loops",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "guild-agent-sdk": "^0.1.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

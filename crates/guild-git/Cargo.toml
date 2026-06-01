@@ -1,0 +1,7 @@
+[package]
+name = "guild-git"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# We only use standard library std::process::Command for Git calls, so no heavy crates needed here.

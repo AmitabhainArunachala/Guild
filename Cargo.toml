@@ -1,0 +1,11 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/guild-spec",
+    "crates/guild-cli",
+    "crates/guild-core",
+    "crates/guild-git",
+    "crates/guild-sandbox",
+    "crates/guild-attest",
+    "crates/guild-registry",
+]

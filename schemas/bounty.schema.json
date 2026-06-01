@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "BountySpec",
+  "type": "object",
+  "required": [
+    "version",
+    "bounty",
+    "claim_policy",
+    "agent_policy",
+    "acceptance_criteria",
+    "verification",
+    "payout"
+  ],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "bounty": {
+      "type": "object",
+      "required": ["id", "issue_ref", "title", "amount", "currency", "difficulty"],
+      "properties": {
+        "id": { "type": "string" },
+        "issue_ref": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "amount": { "type": "string" },
+        "currency": { "type": "string" },
+        "difficulty": { "type": "string", "enum": ["easy", "medium", "hard"] },
+        "expected_effort_hours": { "type": "number" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "claim_policy": {
+      "type": "object",
+      "required": ["max_total_attempts", "max_concurrent_claims", "cooling_period_hours", "dispute_window_hours"],
+      "properties": {
+        "max_total_attempts": { "type": "integer", "minimum": 1 },
+        "max_concurrent_claims": { "type": "integer", "minimum": 1 },
+        "cooling_period_hours": { "type": "integer", "minimum": 0 },
+        "dispute_window_hours": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "agent_policy": {
+      "type": "object",
+      "required": ["allow_autonomous", "require_attestation"],
+      "properties": {
+        "allow_autonomous": { "type": "boolean" },
+        "require_attestation": { "type": "boolean" }
+      }
+    },
+    "acceptance_criteria": {
+      "type": "object",
+      "required": ["tests"],
+      "properties": {
+        "tests": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "command", "timeout_seconds"],
+            "properties": {
+              "name": { "type": "string" },
+              "command": { "type": "string" },
+              "timeout_seconds": { "type": "integer", "minimum": 1 }
+            }
+          }
+        },
+        "diff_limit": {
+          "type": "object",
+          "properties": {
+            "max_files": { "type": "integer", "minimum": 1 },
+            "max_lines_added": { "type": "integer", "minimum": 0 },
+            "max_lines_removed": { "type": "integer", "minimum": 0 }
+            }
+          }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["sandbox"],
+      "properties": {
+        "sandbox": {
+          "type": "object",
+          "required": ["network", "read_only_root", "cpu_limit", "memory_limit"],
+          "properties": {
+            "network": { "type": "string", "enum": ["none", "limited", "full"] },
+            "read_only_root": { "type": "boolean" },
+            "cpu_limit": { "type": "string" },
+            "memory_limit": { "type": "string" },
+            "image": { "type": "string" }
+          }
+        }
+      }
+    },
+    "payout": {
+      "type": "object",
+      "required": ["trigger"],
+      "properties": {
+        "trigger": { "type": "string", "enum": ["merge", "approval"] }
+      }
+    }
+  },
+  "additionalProperties": false
+}

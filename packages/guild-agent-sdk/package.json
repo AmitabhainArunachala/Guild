@@ -1,0 +1,14 @@
+{
+  "name": "guild-agent-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK wrapper for AI Adventurer Guild CLI",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

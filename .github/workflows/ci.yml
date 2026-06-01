@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  rust:
+    name: Rust Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Rust Check & Tests
+        run: |
+          cargo check
+          cargo test
+
+  typescript:
+    name: TypeScript Build & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-name: '20'
+          cache: 'npm'
+      - name: Install dependencies
+        run: npm install
+      - name: Build workspaces
+        run: npm run build --workspaces
