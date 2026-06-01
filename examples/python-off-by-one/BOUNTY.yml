@@ -1,0 +1,40 @@
+version: "0.1"
+bounty:
+  id: "2"
+  issue_ref: "github:Yasuno-5555/Guild#2"
+  title: "Fix inclusive range counting"
+  description: "The Python example counts integer ranges but drops the end value."
+  amount: "50.00"
+  currency: "USD"
+  difficulty: "easy"
+  expected_effort_hours: 1.0
+  tags:
+    - "python"
+    - "pytest"
+    - "off-by-one"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: false
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "pytest regression tests"
+      command: "cd examples/python-off-by-one && python -m venv /tmp/guild-python-example-venv && /tmp/guild-python-example-venv/bin/python -m pip install --cache-dir /tmp/pip-cache -r requirements-dev.txt && /tmp/guild-python-example-venv/bin/python -m pytest -q"
+      timeout_seconds: 300
+  diff_limit:
+    max_files: 3
+    max_lines_added: 120
+    max_lines_removed: 40
+verification:
+  sandbox:
+    network: "full"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "1g"
+    image: "python:3.12-slim"
+payout:
+  trigger: "merge"
