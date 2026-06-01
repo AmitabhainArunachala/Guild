@@ -1,0 +1,29 @@
+# Invalid: acceptance_criteria.tests must contain at least one command.
+version: "0.1"
+bounty:
+  id: "empty-tests"
+  issue_ref: "github:org/repo#4"
+  title: "Empty tests fixture"
+  amount: "100.00"
+  currency: "USD"
+  difficulty: "easy"
+  tags:
+    - "fixture"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: true
+  require_attestation: true
+acceptance_criteria:
+  tests: []
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "4g"
+payout:
+  trigger: "merge"

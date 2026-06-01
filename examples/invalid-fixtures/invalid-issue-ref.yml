@@ -1,0 +1,32 @@
+# Invalid: bounty.issue_ref must use github:owner/repo#number syntax.
+version: "0.1"
+bounty:
+  id: "invalid-issue-ref"
+  issue_ref: "not-a-github-issue"
+  title: "Invalid issue ref fixture"
+  amount: "100.00"
+  currency: "USD"
+  difficulty: "easy"
+  tags:
+    - "fixture"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: true
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "cargo test"
+      timeout_seconds: 60
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "4g"
+payout:
+  trigger: "merge"

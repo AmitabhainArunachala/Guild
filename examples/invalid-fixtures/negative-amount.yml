@@ -1,0 +1,32 @@
+# Invalid: bounty.amount must parse as a positive number.
+version: "0.1"
+bounty:
+  id: "negative-amount"
+  issue_ref: "github:org/repo#2"
+  title: "Negative amount fixture"
+  amount: "-1.00"
+  currency: "USD"
+  difficulty: "easy"
+  tags:
+    - "fixture"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: true
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "cargo test"
+      timeout_seconds: 60
+verification:
+  sandbox:
+    network: "none"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "4g"
+payout:
+  trigger: "merge"

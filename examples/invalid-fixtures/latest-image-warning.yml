@@ -1,0 +1,33 @@
+# Warning: python:latest is accepted, but it is not pinned enough for attestation-grade verification.
+version: "0.1"
+bounty:
+  id: "latest-image-warning"
+  issue_ref: "github:org/repo#5"
+  title: "Latest image warning fixture"
+  amount: "100.00"
+  currency: "USD"
+  difficulty: "easy"
+  tags:
+    - "fixture"
+claim_policy:
+  max_total_attempts: 3
+  max_concurrent_claims: 1
+  cooling_period_hours: 24
+  dispute_window_hours: 12
+agent_policy:
+  allow_autonomous: true
+  require_attestation: true
+acceptance_criteria:
+  tests:
+    - name: "unit tests"
+      command: "python -m unittest"
+      timeout_seconds: 60
+verification:
+  sandbox:
+    image: "python:latest"
+    network: "none"
+    read_only_root: true
+    cpu_limit: "2"
+    memory_limit: "4g"
+payout:
+  trigger: "merge"

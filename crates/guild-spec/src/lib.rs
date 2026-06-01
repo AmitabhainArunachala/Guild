@@ -2,6 +2,8 @@ use regex::Regex;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 
+pub const MAX_TEST_TIMEOUT_SECONDS: u32 = 3_600;
+
 #[derive(Debug, Serialize, Deserialize, Clone)]
 #[serde(deny_unknown_fields)]
 pub struct BountySpec {
@@ -147,6 +149,12 @@ impl BountySpec {
             if test.timeout_seconds == 0 {
                 return Err("Test timeout_seconds must be greater than zero".to_string());
             }
+            if test.timeout_seconds > MAX_TEST_TIMEOUT_SECONDS {
+                return Err(format!(
+                    "Test timeout_seconds cannot exceed {} seconds",
+                    MAX_TEST_TIMEOUT_SECONDS
+                ));
+            }
         }
 
         // 7. DiffLimit checks
@@ -167,6 +175,21 @@ impl BountySpec {
         Ok(())
     }
 
+    pub fn validation_warnings(&self) -> Vec<String> {
+        let mut warnings = Vec::new();
+
+        if let Some(image) = self.verification.sandbox.image.as_deref() {
+            if image_uses_unpinned_tag(image) {
+                warnings.push(format!(
+                    "Sandbox image '{}' is not pinned; use a specific tag or digest for attestation-grade verification",
+                    image
+                ));
+            }
+        }
+
+        warnings
+    }
+
     pub fn canonicalize(&self) -> Result<String, String> {
         let value = serde_json::to_value(self).map_err(|e| e.to_string())?;
         let sorted_value = sort_json_value(value);
@@ -184,6 +207,10 @@ impl BountySpec {
     pub fn get_schema() -> &'static str {
         include_str!("../../../schemas/bounty.schema.json")
     }
+}
+
+fn image_uses_unpinned_tag(image: &str) -> bool {
+    image.ends_with(":latest") || !image.contains(':')
 }
 
 fn sort_json_value(value: serde_json::Value) -> serde_json::Value {
@@ -232,6 +259,8 @@ pub fn sanitize_branch_name(id: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::fs;
+    use std::path::PathBuf;
 
     #[test]
     fn test_sanitize_branch_name() {
@@ -492,5 +521,60 @@ payout:
         let mut spec = BountySpec::parse_yaml(VALID_YAML).unwrap();
         spec.acceptance_criteria.tests[0].timeout_seconds = 0;
         assert!(spec.validate().is_err());
+    }
+
+    fn invalid_fixture_path(name: &str) -> PathBuf {
+        PathBuf::from(env!("CARGO_MANIFEST_DIR"))
+            .join("../../examples/invalid-fixtures")
+            .join(name)
+    }
+
+    fn read_invalid_fixture(name: &str) -> String {
+        fs::read_to_string(invalid_fixture_path(name)).unwrap()
+    }
+
+    #[test]
+    fn test_invalid_fixture_files_cover_expected_errors() {
+        let missing_title = BountySpec::parse_yaml(&read_invalid_fixture("missing-title.yml"));
+        assert!(missing_title.unwrap_err().contains("missing field `title`"));
+
+        let negative_amount =
+            BountySpec::parse_yaml(&read_invalid_fixture("negative-amount.yml")).unwrap();
+        assert!(negative_amount
+            .validate()
+            .unwrap_err()
+            .contains("greater than zero"));
+
+        let excessive_timeout =
+            BountySpec::parse_yaml(&read_invalid_fixture("excessive-timeout.yml")).unwrap();
+        assert!(excessive_timeout
+            .validate()
+            .unwrap_err()
+            .contains("cannot exceed"));
+
+        let empty_tests = BountySpec::parse_yaml(&read_invalid_fixture("empty-tests.yml")).unwrap();
+        assert!(empty_tests
+            .validate()
+            .unwrap_err()
+            .contains("At least one test"));
+
+        let invalid_issue_ref =
+            BountySpec::parse_yaml(&read_invalid_fixture("invalid-issue-ref.yml")).unwrap();
+        assert!(invalid_issue_ref
+            .validate()
+            .unwrap_err()
+            .contains("Invalid issue_ref"));
+    }
+
+    #[test]
+    fn test_latest_image_fixture_validates_with_warning() {
+        let spec =
+            BountySpec::parse_yaml(&read_invalid_fixture("latest-image-warning.yml")).unwrap();
+
+        assert!(spec.validate().is_ok());
+        let warnings = spec.validation_warnings();
+        assert_eq!(warnings.len(), 1);
+        assert!(warnings[0].contains("python:latest"));
+        assert!(warnings[0].contains("not pinned"));
     }
 }

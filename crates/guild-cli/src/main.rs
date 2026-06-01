@@ -224,10 +224,18 @@ fn main() {
 
                 match spec.validate() {
                     Ok(_) => {
+                        let warnings = spec.validation_warnings();
                         if is_json {
-                            println!(r#"{{"valid":true}}"#);
+                            let response = serde_json::json!({
+                                "valid": true,
+                                "warnings": warnings,
+                            });
+                            println!("{}", serde_json::to_string_pretty(&response).unwrap());
                         } else {
                             println!("Bounty specification is valid.");
+                            for warning in warnings {
+                                println!("Warning: {}", warning);
+                            }
                         }
                     }
                     Err(e) => {
