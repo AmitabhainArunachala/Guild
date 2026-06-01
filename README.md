@@ -1,6 +1,8 @@
 # AI Adventurer Guild — Protocol Kernel v0.1
 
 > **Agent-native OSS bounty protocol for verifiable, cryptographically-attested AI pull requests.**
+>
+> The CLI is open source. [Hosted Registry and GitHub App are in private pilot.](#hosted-registry--private-pilot)
 
 ---
 
@@ -177,9 +179,39 @@ npm run dev
 |---|---|
 | [`docs/SPEC.md`](docs/SPEC.md) | Protocol specification: bounty schema, digest semantics, state machine |
 | [`docs/V0.1_SCOPE.md`](docs/V0.1_SCOPE.md) | What v0.1 can and cannot do |
+| [`docs/PRICING.md`](docs/PRICING.md) | Open source core vs. hosted pilot pricing |
+| [`docs/PILOT.md`](docs/PILOT.md) | Private pilot program: who it's for, what's included, how to apply |
 | [`docs/STATE_MACHINE.md`](docs/STATE_MACHINE.md) | Quest lifecycle state diagram |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | Security assumptions and known limitations |
 | [`schemas/bounty.schema.json`](schemas/bounty.schema.json) | JSON Schema for bounty YAML validation |
+
+---
+
+## Hosted Registry — Private Pilot
+
+The **CLI core is open source and free**. The hosted attestation registry and GitHub App are in private pilot.
+
+```
+Open Source (free)          Hosted Registry (paid pilot)
+─────────────────────       ────────────────────────────
+guild bounty validate       Hosted attestation storage
+guild verify --sandbox      GitHub PR verification comments
+guild attest create         Public verification URL
+guild pr --dry-run          Repository onboarding
+Local quest registry        BOUNTY.yml authoring support
+```
+
+**What's not in v0.1**: bounty escrow, automatic payouts, automatic PR creation. Those are Phase 9. See [`docs/V0.1_SCOPE.md`](docs/V0.1_SCOPE.md).
+
+### Apply for the pilot
+
+If you maintain an OSS repository and want verified AI-generated PR workflows:
+
+1. Open an issue with the label **`pilot`**
+2. Describe your repo and the kind of tasks you want to bounty
+3. The maintainer will respond within a few days
+
+See [`docs/PILOT.md`](docs/PILOT.md) for full details and [`docs/PRICING.md`](docs/PRICING.md) for pricing.
 
 ---
 
@@ -188,6 +220,15 @@ npm run dev
 This is a protocol project. Contributions that change wire formats or digest semantics require an update to `docs/SPEC.md` and a version bump.
 
 See [`docs/V0.1_SCOPE.md`](docs/V0.1_SCOPE.md) for the definitive list of what is in scope for v0.1.
+
+---
+
+## Support
+
+If Guild is useful to you and you are not ready for a pilot, you can support development:
+
+- **GitHub Sponsors**: [github.com/sponsors/yasuno](https://github.com/sponsors/yasuno)
+- **Pilot inquiry**: open an issue with label `pilot`
 
 ---
 

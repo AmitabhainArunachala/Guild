@@ -62,7 +62,9 @@ app.get('/healthz', (req, res) => {
   res.json({
     ok: true,
     service: "guild-registry-server",
-    version: "0.1"
+    version: "0.1.0-rc.1",
+    access_mode: "private_pilot",
+    note: "Hosted registry is in private pilot. See https://github.com/yasuno/guild/blob/main/docs/PILOT.md"
   });
 });
 
